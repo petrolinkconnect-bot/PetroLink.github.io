@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetroLink Energy Brokers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: #004d8e;
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #004d8e;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #004d8e;
+        }
+        
+        nav a.active {
+            color: #004d8e;
+            font-weight: 600;
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #004d8e;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #004d8e;
+            cursor: pointer;
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            padding: 60px 0;
+            min-height: calc(100vh - 140px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-header {
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .page-header h2 {
+            font-size: 32px;
+            color: #004d8e;
+            margin-bottom: 10px;
+        }
+        
+        .page-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .intro-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .intro-icon {
+            font-size: 48px;
+            color: #004d8e;
+            margin-bottom: 20px;
+        }
+        
+        .intro-section h2 {
+            margin-bottom: 20px;
+        }
+        
+        .intro-section p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 700px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .service-card {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 5px;
+            border-left: 4px solid #004d8e;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 28px;
+            color: #004d8e;
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #004d8e;
+        }
+        
+        /* Process Steps */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            margin: 0 10px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: #004d8e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: #004d8e;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background-color: #004d8e;
+        }
+        
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #004d8e;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-detail i {
+            font-size: 20px;
+            color: #004d8e;
+            margin-right: 15px;
+            width: 25px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #004d8e;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #003366;
+        }
+        
+        /* Disclaimer */
+        .disclaimer-content {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 5px;
+            border-left: 4px solid #d9534f;
+        }
+        
+        .disclaimer-content h3 {
+            color: #d9534f;
+            margin-bottom: 15px;
+        }
+        
+        .disclaimer-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .footer-disclaimer {
+            font-size: 14px;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-top: 15px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0;
+                margin-bottom: 10px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-oil-can"></i>
+                </div>
+                <h1>PetroLink Energy Brokers</h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="process">Process</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-page="disclaimer">Disclaimer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="intro-section">
+                    <div class="intro-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h2>PetroLink Energy Brokers</h2>
+                    <p>We are an independent oil and energy brokerage firm specializing in connecting qualified buyers and sellers in the energy sector. Our role is strictly as an intermediary facilitator.</p>
+                    <p>Our commission-based brokerage service provides a neutral platform for energy transactions without engaging in direct buying or selling of commodities.</p>
+                    <a href="#" class="btn nav-link" data-page="about">Learn More About Our Role</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>About Us</h2>
+                </div>
+                <div class="page-content">
+                    <p>PetroLink Energy Brokers was established to address the need for reliable, independent intermediary services in the oil and energy sector. Our founding team brings together decades of combined experience in energy markets, logistics, and transaction management.</p>
+                    
+                    <h3>Our Role as Intermediary</h3>
+                    <p>We operate exclusively as an independent facilitator between buyers and sellers in the energy market. Our business model is commission-based, and we do not take possession of or directly trade any commodities.</p>
+                    
+                    <p>Our value lies in our network of verified industry participants and our ability to coordinate complex transactions while maintaining neutrality. We ensure that all parties meet necessary qualifications and that transactions proceed according to agreed terms.</p>
+                    
+                    <p>As independent brokers, we do not represent any specific producers, refiners, or consumers. Our priority is facilitating mutually beneficial agreements between qualified parties through transparent processes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Our Services</h2>
+                </div>
+                <div class="page-content">
+                    <p>We provide comprehensive intermediary services for oil and energy transactions. All services are performed in our capacity as independent facilitators.</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h3>Buyer–Seller Introduction</h3>
+                            <p>Connecting qualified buyers with appropriate sellers based on product specifications, volume requirements, and transaction terms.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h3>Deal Facilitation</h3>
+                            <p>Assisting both parties through negotiation, term agreement, and finalization of transaction details while maintaining neutrality.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3>Document Coordination</h3>
+                            <p>Managing the exchange and verification of necessary documentation between parties, including contracts, certifications, and compliance documents.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3>Transaction Support</h3>
+                            <p>Providing ongoing support throughout the transaction process to ensure all agreed terms are fulfilled by both parties.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Page -->
+        <section id="process" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Our Process</h2>
+                </div>
+                <div class="page-content">
+                    <p>Our transaction process follows a structured four-step approach designed to ensure qualified participation and proper facilitation of all transactions.</p>
+                    
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Inquiry</h3>
+                            <p>Potential buyer or seller submits transaction requirements including product specifications, volumes, and terms.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Verification</h3>
+                            <p>We verify the credentials, financial capacity, and compliance status of all participating parties.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Introduction</h3>
+                            <p>Qualified parties are introduced and provided with necessary information to begin direct negotiations.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h3>Transaction</h3>
+                            <p>We facilitate the transaction process, coordinating documentation and communication until completion.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+                        <h3>Important Note</h3>
+                        <p>Throughout this process, we act exclusively as an intermediary. All transactions occur directly between the buyer and seller. Our role is limited to facilitation, introduction, and coordination services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Contact Us</h2>
+                </div>
+                <div class="page-content">
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Professional Inquiries</h3>
+                            <p>For qualified industry participants interested in our brokerage services, please contact us through the provided channels.</p>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    petrolinkconnect@gmail.com
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>WhatsApp</strong><br>
+                                    +8801724689325
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-building"></i>
+                                <div>
+                                    <strong>Office Address</strong><br>
+                                    123 Energy Plaza, Suite 500<br>
+                                    Houston, 
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 30px;">
+                                <h4>Business Hours</h4>
+                                <p></p>
+                                <p>Saturday-Sunday: By appointment only</p>
+                            </div>
+                        </div>
+                        
+                      <form action="https://formspree.io/f/xvzrkjpo" method="POST" >
+                          
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="text" name="company" placeholder="Company Name" required>
+    <input type="text" name="subject" placeholder="Inquiry Subject" required>
+    <textarea name="message" placeholder="write your message or inquiry....." required></textarea>
+    <button type="submit" class="btn">Submit Inquiry</button>
+</form>
+<p id="formStatus" style="margin-top: 15px; display: none;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Page -->
+        <section id="disclaimer" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Legal Disclaimer</h2>
+                </div>
+                <div class="page-content">
+                    <div class="disclaimer-content">
+                        <h3>Important Legal Notice</h3>
+                        <p>PetroLink Energy Brokers operates exclusively as an independent intermediary and facilitator in oil and energy transactions. The following disclosures apply to all our services:</p>
+                        
+                        <p><strong>No Direct Trading:</strong> We do not buy, sell, take possession of, or trade any oil, energy products, or commodities. We act solely as a commission-based intermediary connecting buyers and sellers.</p>
+                        
+                        <p><strong>Independent Status:</strong> We are not agents, representatives, or affiliates of any producers, refiners, or consumers. We maintain neutrality in all transactions.</p>
+                        
+                        <p><strong>Transaction Responsibility:</strong> All transactions occur directly between the buyer and seller. We are not party to any purchase or sale contracts and assume no liability for transaction performance.</p>
+                        
+                        <p><strong>Verification Disclaimer:</strong> While we conduct credential verification of participants, we do not guarantee the performance, financial stability, or compliance of any party. All parties must conduct their own due diligence.</p>
+                        
+                        <p><strong>Commission Structure:</strong> Our compensation consists exclusively of commissions agreed upon prior to transaction facilitation. We do not benefit from price differentials or trading margins.</p>
+                        
+                        <p><strong>Compliance:</strong> All transactions facilitated must comply with applicable international, federal, and state laws, including export controls and sanctions regulations.</p>
+                        
+                        <p><strong>Confidentiality:</strong> We maintain confidentiality of participant information but may disclose information as required by law or to facilitate transactions.</p>
+                        
+                        <p>By engaging our services, all parties acknowledge and accept these terms. This disclaimer is subject to change without notice and does not constitute a binding agreement.</p>
+                        
+                        <p style="margin-top: 205x; font-weight: 600;">Last updated: October 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">PetroLink Energy Brokers</div>
+                <p>Independent Oil & Energy Brokerage Services</p>
+                <div class="footer-disclaimer">
+                    PetroLink Energy Brokers operates as an independent intermediary facilitating transactions between buyers and sellers in the energy sector. We do not engage in direct trading or take possession of commodities. All transactions occur directly between verified parties.
+                </div>
+                <p style="margin-top: 20px; font-size: 14px;">&copy; 2026 PetroLink Energy Brokers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Page navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get the target page ID
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target page and hide others
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === targetPage) {
+                        page.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // Scroll to top of page
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Form submission handling
+        const inquiryForm = document.getElementById('inquiryForm');
+        
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = inquiryForm.querySelector('input[type="text"]').value;
+            const email = inquiryForm.querySelector('input[type="email"]').value;
+            
+            // Simple validation
+            if (!name || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show confirmation message
+            alert('Thank you for your inquiry. Our team will contact you within 1-2 business days to discuss your transaction needs.');
+            
+            // Reset form
+            inquiryForm.reset();
+        });
+        
+        // Initialize the first page as active
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure home page is active on load
+            document.getElementById('home').classList.add('active');
+        });
+    </script>
+</body>
+</html>
